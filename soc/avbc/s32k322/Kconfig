@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_S32K322
+	select ARM
+	select CPU_CORTEX_M7
+	select SOC_EARLY_RESET_HOOK
+	select USE_DT_CODE_PARTITION if XIP
+
+if SOC_S32K322
+
+config AVBC_APP_VERSION
+	hex "Firmware version in the AVBC boot header (0xMMmmPPRR)"
+	default 0x01020A00
+	help
+	  Read by the bootloader at offset 0x28 of the image. The default is the
+	  version used by avbcontroller_app (1.2.10).
+
+endif # SOC_S32K322

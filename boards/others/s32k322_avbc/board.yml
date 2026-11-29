@@ -1,0 +1,6 @@
+board:
+  name: s32k322_avbc
+  full_name: NXP S32K322 AVB Controller
+  vendor: nxp
+  socs:
+    - name: s32k322

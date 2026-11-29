@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+
+CONFIG_XIP=y
+CONFIG_BUILD_OUTPUT_BIN=y
+CONFIG_BUILD_OUTPUT_HEX=y
+
+# Console is a polled hook in the SoC, there is no serial driver
+CONFIG_SERIAL=n
+CONFIG_UART_CONSOLE=n
+CONFIG_PRINTK=y

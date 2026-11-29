@@ -1,0 +1,12 @@
+identifier: s32k322_avbc
+name: NXP S32K322 AVB Controller
+type: mcu
+arch: arm
+ram: 64
+flash: 712
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - uart
+vendor: nxp

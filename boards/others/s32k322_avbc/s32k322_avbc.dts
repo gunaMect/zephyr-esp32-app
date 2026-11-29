@@ -1,0 +1,52 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <avbc/s32k322.dtsi>
+
+/ {
+	model = "NXP S32K322 AVB Controller";
+	compatible = "nxp,s32k322-avbc";
+
+	chosen {
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &code_partition;
+		zephyr,console = &lpuart0;
+	};
+};
+
+/*
+ * Active-bank layout shared with avbcontroller_bootloader and avbcontroller_app:
+ *   0x00402000  bootloader  (128 KiB, incl. 512 B signature)
+ *   0x00422000  application (712 KiB, incl. 512 B signature)
+ * The application starts with a 0x100 byte boot header, followed by the vector table.
+ */
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		bootloader_partition: partition@2000 {
+			label = "bootloader";
+			reg = <0x00002000 0x00020000>;
+		};
+
+		ivt_header: partition@22000 {
+			label = "ivt-header";
+			reg = <0x00022000 0x100>;
+		};
+
+		code_partition: partition@22100 {
+			label = "code-partition";
+			reg = <0x00022100 (0x000B1E00 - 0x100)>;
+		};
+
+		signature_partition: partition@d3e00 {
+			label = "app-signature";
+			reg = <0x000d3e00 0x200>;
+		};
+	};
+};

@@ -1,0 +1,9 @@
+description: S32K3 LPUART used as a polled TX console, set up by the AVBC bootloader
+
+compatible: "avbc,lpuart-console"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true

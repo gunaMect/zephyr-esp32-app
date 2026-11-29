@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_S32K322
+	bool
+	help
+	  NXP S32K322 (Cortex-M7), started by the AVBC bootloader
+
+config SOC
+	default "s32k322" if SOC_S32K322

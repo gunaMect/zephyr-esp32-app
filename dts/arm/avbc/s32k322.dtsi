@@ -1,0 +1,47 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <arm/armv7-m.dtsi>
+#include <mem.h>
+#include <freq.h>
+
+/ {
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-m7";
+			reg = <0>;
+			clock-frequency = <DT_FREQ_M(160)>;
+		};
+	};
+
+	/* SRAM_0 as used by the AVBC application linker script (int_sram) */
+	sram0: memory@20400000 {
+		compatible = "mmio-sram";
+		reg = <0x20400000 DT_SIZE_K(57)>;
+	};
+
+	soc {
+		/* Program flash 0x00400000..0x005F3FFF, last 64 KiB is reserved by SBAF */
+		flash0: flash@400000 {
+			compatible = "soc-nv-flash";
+			reg = <0x00400000 DT_SIZE_K(2000)>;
+			erase-block-size = <DT_SIZE_K(8)>;
+			write-block-size = <8>;
+		};
+
+		/* Initialised by the bootloader, only polled for TX */
+		lpuart0: uart@40328000 {
+			compatible = "avbc,lpuart-console";
+			reg = <0x40328000 0x4000>;
+		};
+	};
+};
+
+&nvic {
+	arm,num-irq-priority-bits = <4>;
+};
