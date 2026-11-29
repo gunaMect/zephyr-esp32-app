@@ -6,8 +6,8 @@
 	};
 
 	chosen {
-		zephyr,console = &uart2;
-		zephyr,shell-uart = &uart2;
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
 	};
 
 	leds {
@@ -18,11 +18,11 @@
 	};
 };
 
-&uart2 {
+&uart0 {
 	status = "okay";
 	current-speed = <115200>;
 };
 
-&uart0 {
+&uart2 {
 	status = "disabled";
 };

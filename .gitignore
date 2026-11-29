@@ -6,3 +6,6 @@
 
 # Editor and local tooling artifacts
 .vscode/
+
+# Ignore the logs folder
+**/logs/
