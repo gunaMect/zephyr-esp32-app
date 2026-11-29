@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/ {
+	aliases {
+		led0 = &test_led;
+	};
+
+	chosen {
+		zephyr,console = &uart2;
+		zephyr,shell-uart = &uart2;
+	};
+
+	leds {
+		test_led: test_led {
+			gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+			label = "External Test LED";
+		};
+	};
+};
+
+&uart2 {
+	status = "okay";
+	current-speed = <115200>;
+};
+
+&uart0 {
+	status = "disabled";
+};

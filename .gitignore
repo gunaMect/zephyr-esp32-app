@@ -1,0 +1,8 @@
+# Generated Zephyr application build directories
+**/build/
+
+# Generated build directories using custom names
+**/build-*/
+
+# Editor and local tooling artifacts
+.vscode/
